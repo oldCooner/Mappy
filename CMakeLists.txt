@@ -1,12 +1,12 @@
 cmake_minimum_required(VERSION 3.16)
 
 ### Definitions
-set(PROJECT_NAME c_sdl_template)
-set(OUTPUT_NAME ${PROJECT_NAME}.out)
+set(PROJECT_NAME Mappy )
+set(OUTPUT_NAME ${PROJECT_NAME})
 project( ${PROJECT_NAME} VERSION 1.0)
 
 ### Setup output dir
-### required for ttf librariesd
+### required for ttf libraries
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/")
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/libs")
 
@@ -17,11 +17,13 @@ add_subdirectory(libs/SDL3_ttf EXCLUDE_FROM_ALL)
 
 include_directories("game"
                     "game/data"
+                    "game/world"
                     )
 
 set(SOURCE_FILES
     main.c
     game/Game.c
+    game/world/Mapa.c
     )
 
 ### Eliminar este comentario para una carpeta de assets
