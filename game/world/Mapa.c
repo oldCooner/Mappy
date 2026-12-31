@@ -69,4 +69,46 @@ int Mapa_Inicializar( uint64_t iAnchoPantalla, uint64_t iAlturaPantalla )
 
     arrBaseRects[5].y = fInicioSectore2 - fMitadAlturaDeUnaPlatforma;
     arrBaseRects[5].h = fInicioSectore2 + fMitadAlturaDeUnaPlatforma;
+
+    //Platforma[6] == [2,0]
+    arrBaseRects[6].x = 0;
+    arrBaseRects[6].w = fInicioSectoreB - fMitadAnchoDeUnSalto; // Platforma0 termina al inicio de SectoreB menos un mitad del salto
+
+    arrBaseRects[6].y = fInicioSectore3 - fMitadAlturaDeUnaPlatforma;
+    arrBaseRects[6].h = fInicioSectore3 + fMitadAlturaDeUnaPlatforma;
+
+    //Platforma[7] == [2,1]
+    arrBaseRects[7].x = fInicioSectoreB + fMitadAnchoDeUnSalto;
+    arrBaseRects[7].w = fInicioSectoreC - fMitadAnchoDeUnSalto;
+
+    arrBaseRects[7].y = fInicioSectore3 - fMitadAlturaDeUnaPlatforma;
+    arrBaseRects[7].h = fInicioSectore3 + fMitadAlturaDeUnaPlatforma;
+
+    //Platform[8] == [2,2]
+    arrBaseRects[8].x = fInicioSectoreC + fMitadAnchoDeUnSalto;
+    arrBaseRects[8].w = iAnchoMapa - fMitadAnchoDeUnSalto;
+
+    arrBaseRects[8].y = fInicioSectore3 - fMitadAlturaDeUnaPlatforma;
+    arrBaseRects[8].h = fInicioSectore3 + fMitadAlturaDeUnaPlatforma;
+
+    //Platforma[9] == [3,0]
+    arrBaseRects[9].x = 0;
+    arrBaseRects[9].w = fInicioSectoreB - fMitadAnchoDeUnSalto; // Platforma0 termina al inicio de SectoreB menos un mitad del salto
+
+    arrBaseRects[9].y = iAlturaPantalla - fMitadAlturaDeUnaPlatforma;
+    arrBaseRects[9].h = iAlturaPantalla;
+
+    //Platforma[10] == [3,1]
+    arrBaseRects[10].x = fInicioSectoreB + fMitadAnchoDeUnSalto;
+    arrBaseRects[10].w = fInicioSectoreC - fMitadAnchoDeUnSalto;
+
+    arrBaseRects[10].y = iAlturaPantalla - fMitadAlturaDeUnaPlatforma;
+    arrBaseRects[10].h = iAlturaPantalla;
+
+    //Platform[11] == [3,2]
+    arrBaseRects[11].x = fInicioSectoreC + fMitadAnchoDeUnSalto;
+    arrBaseRects[11].w = iAnchoMapa - fMitadAnchoDeUnSalto;
+
+    arrBaseRects[11].y = iAlturaPantalla - fMitadAlturaDeUnaPlatforma;
+    arrBaseRects[11].h = iAlturaPantalla;
 }
