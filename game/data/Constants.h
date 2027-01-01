@@ -19,6 +19,7 @@ enum eNivel {
  *** MAPA DEFINICIONES ***
            ***************/
 #define ALTURA_DE_PLATFORM 5
-#define ANCHO_DE_SALTO 25
+#define ANCHO_DE_SALTO 200
+#define ALTURA_DE_SALTO 1
 
 #endif

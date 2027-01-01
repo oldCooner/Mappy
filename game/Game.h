@@ -9,6 +9,7 @@
 #include <stdio.h>
 
 #include "Constants.h"
+#include "Mapa.h"
 
 extern SDL_Renderer *pGameRenderer;
 extern SDL_Window *pGameWindow;

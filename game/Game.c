@@ -29,6 +29,19 @@ int Game_Init()
             /*
                 LOAD ALL TEXTURES HERE
             */
+            if( ! Mapa_Inicializar( iWindowWidth, iWindowHeight ) )
+            {
+                fprintf(stderr, "Failed to Initialize the Map! SDL ERROR: %s\n", SDL_GetError());
+                return 0;
+            }
+
+            if( ! Mapa_Actualizar( NIVEL_UNO ) )
+            {
+                fprintf(stderr, "Failed to update the Map to nivel uno! SDL ERROR: %s\n", SDL_GetError());
+                return 0;
+            }
+            
+
         } else
         {
             fprintf(stderr, "Failed to Initialize the TTF Module! SDL ERROR: %s\n", SDL_GetError());
@@ -85,6 +98,7 @@ void Game_Render()
     /*
         INSERT RENDERING HERE
     */
+    Mapa_Dibujar( pGameRenderer );
 
 
     SDL_RenderPresent(pGameRenderer);
