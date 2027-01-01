@@ -9,7 +9,7 @@
 
 
 #define PLATFORMA_COLUMNA_TOTAL 3 // cuantos columnas de platformas existen
-#define PLATFORMA_FILAS_TOTAL 4 // cuantos filas de platformas existen
+#define PLATFORMA_FILAS_TOTAL 5 // cuantos filas de platformas existen
 
 /*
     - Por cada nivel, las plataformas no cambian, solo los saltos

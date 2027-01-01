@@ -10,7 +10,7 @@ uint8_t iSaltosTotal;
 int Mapa_Inicializar( uint64_t iAnchoPantalla, uint64_t iAlturaPantalla )
 {
     //variables
-    float fInicioSectoreB, fInicioSectoreC, fInicioSectore1, fInicioSectore2, fInicioSectore3;
+    float fInicioSectoreB, fInicioSectoreC, fInicioSectore1, fInicioSectore2, fInicioSectore3, fInicioSectore4;
     float fMitadAnchoDeUnSalto, fMitadAlturaDeUnaPlatforma;
 
     fMitadAnchoDeUnSalto = ( ANCHO_DE_SALTO * 0.5f );
@@ -30,9 +30,10 @@ int Mapa_Inicializar( uint64_t iAnchoPantalla, uint64_t iAlturaPantalla )
     fInicioSectoreB = ( iAnchoMapa * 0.33f );
     fInicioSectoreC = ( iAnchoMapa * 0.66f );
 
-    fInicioSectore1 = ( iAlturaPantalla * 0.25f );
-    fInicioSectore2 = ( iAlturaPantalla * 0.50f );
-    fInicioSectore3 = ( iAlturaPantalla * 0.75f );
+    fInicioSectore1 = ( iAlturaPantalla * 0.20f );
+    fInicioSectore2 = ( iAlturaPantalla * 0.40f );
+    fInicioSectore3 = ( iAlturaPantalla * 0.60f );
+    fInicioSectore4 = ( iAlturaPantalla * 0.80f );
 
     //Platforma[0] == [0,0]
     arrBaseRects[0].x = 0;
@@ -101,22 +102,43 @@ int Mapa_Inicializar( uint64_t iAnchoPantalla, uint64_t iAlturaPantalla )
     arrBaseRects[9].x = 0;
     arrBaseRects[9].w = fInicioSectoreB - fMitadAnchoDeUnSalto; // Platforma0 termina al inicio de SectoreB menos un mitad del salto
 
-    arrBaseRects[9].y = iAlturaPantalla - fMitadAlturaDeUnaPlatforma;
-    arrBaseRects[9].h = iAlturaPantalla;
+    arrBaseRects[9].y = fInicioSectore4 - fMitadAlturaDeUnaPlatforma;
+    arrBaseRects[9].h = ALTURA_DE_PLATFORM;
 
     //Platforma[10] == [3,1]
     arrBaseRects[10].x = fInicioSectoreB + fMitadAnchoDeUnSalto;
     arrBaseRects[10].w = fInicioSectoreC - fMitadAnchoDeUnSalto;
 
-    arrBaseRects[10].y = iAlturaPantalla - fMitadAlturaDeUnaPlatforma;
-    arrBaseRects[10].h = iAlturaPantalla;
+    arrBaseRects[10].y = fInicioSectore4 - fMitadAlturaDeUnaPlatforma;
+    arrBaseRects[10].h = ALTURA_DE_PLATFORM;
 
     //Platform[11] == [3,2]
     arrBaseRects[11].x = fInicioSectoreC + fMitadAnchoDeUnSalto;
     arrBaseRects[11].w = iAnchoMapa - fMitadAnchoDeUnSalto;
 
-    arrBaseRects[11].y = iAlturaPantalla - fMitadAlturaDeUnaPlatforma;
-    arrBaseRects[11].h = iAlturaPantalla;
+    arrBaseRects[11].y = fInicioSectore4 - fMitadAlturaDeUnaPlatforma;
+    arrBaseRects[11].h = ALTURA_DE_PLATFORM;
+
+    //Platforma[12] == [4,0]
+    arrBaseRects[12].x = 0;
+    arrBaseRects[12].w = fInicioSectoreB - fMitadAnchoDeUnSalto; // Platforma0 termina al inicio de SectoreB menos un mitad del salto
+
+    arrBaseRects[12].y = iAlturaPantalla - fMitadAlturaDeUnaPlatforma;
+    arrBaseRects[12].h = ALTURA_DE_PLATFORM;
+
+    //Platforma[13] == [4,1]
+    arrBaseRects[13].x = fInicioSectoreB + fMitadAnchoDeUnSalto;
+    arrBaseRects[13].w = fInicioSectoreC - fMitadAnchoDeUnSalto;
+
+    arrBaseRects[13].y = iAlturaPantalla - fMitadAlturaDeUnaPlatforma;
+    arrBaseRects[13].h = ALTURA_DE_PLATFORM;
+
+    //Platform[14] == [4,2]
+    arrBaseRects[14].x = fInicioSectoreC + fMitadAnchoDeUnSalto;
+    arrBaseRects[14].w = iAnchoMapa - fMitadAnchoDeUnSalto;
+
+    arrBaseRects[14].y = iAlturaPantalla - fMitadAlturaDeUnaPlatforma;
+    arrBaseRects[14].h = ALTURA_DE_PLATFORM;
 
     return 1;
 }
@@ -135,25 +157,25 @@ int Mapa_Actualizar( enum eNivel eNivelActual )
         iSaltosTotal = 3; // solo 3 por primera nivel
         arrSaltos = malloc( iSaltosTotal * sizeof( SDL_FRect ) );
 
-        //arrSaltos[0] está entra platforma 9 y 10
-        arrSaltos[0].x = arrBaseRects[10].x - ANCHO_DE_SALTO;
+        //arrSaltos[0] está entra platforma 12 y 13
+        arrSaltos[0].x = arrBaseRects[13].x - ANCHO_DE_SALTO;
         arrSaltos[0].w = ANCHO_DE_SALTO;
 
-        arrSaltos[0].y = arrBaseRects[10].y;
+        arrSaltos[0].y = arrBaseRects[13].y;
         arrSaltos[0].h = ALTURA_DE_SALTO;
 
-        //arrSaltos[1] está entra platforma 10 y 11
-        arrSaltos[1].x = arrBaseRects[11].x - ANCHO_DE_SALTO;
+        //arrSaltos[1] está entra platforma 13 y 14
+        arrSaltos[1].x = arrBaseRects[14].x - ANCHO_DE_SALTO;
         arrSaltos[1].w = ANCHO_DE_SALTO;
 
-        arrSaltos[1].y = arrBaseRects[11].y;
+        arrSaltos[1].y = arrBaseRects[14].y;
         arrSaltos[1].h = ALTURA_DE_SALTO;
 
-        //arrSaltos[2] está entra platforma 11 y la derecha de la pantalla
-        arrSaltos[2].x = arrBaseRects[11].x - arrBaseRects[11].w;
+        //arrSaltos[2] está entra platforma 14 y la derecha de la pantalla
+        arrSaltos[2].x = arrBaseRects[14].x - arrBaseRects[14].w;
         arrSaltos[2].w = ANCHO_DE_SALTO;
 
-        arrSaltos[2].y = arrBaseRects[11].y;
+        arrSaltos[2].y = arrBaseRects[14].y;
         arrSaltos[2].h = ALTURA_DE_SALTO;
     } else{
         return 0;
